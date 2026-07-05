@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALIWIX - Free Fire</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(160deg, #0a0f0a 0%, #0d1a10 50%, #0a120c 100%);
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 0 auto;
+            padding: 20px 10px 40px;
+        }
+
+        /* En-tête */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 30px;
+            object-fit: cover;
+            box-shadow: 0 20px 40px rgba(37, 211, 102, 0.2);
+            border: 2px solid rgba(37, 211, 102, 0.3);
+            margin-bottom: 18px;
+        }
+
+        .header h1 {
+            font-size: 34px;
+            font-weight: 700;
+            color: #4EFF8B;
+            margin-bottom: 6px;
+            letter-spacing: -0.3px;
+        }
+
+        .header p {
+            color: #a0d8a0;
+            font-size: 15px;
+            font-weight: 400;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(37, 211, 102, 0.08);
+            color: #4EFF8B;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 500;
+            border: 1px solid rgba(37, 211, 102, 0.2);
+            margin-bottom: 20px;
+        }
+
+        /* Grille des packs */
+        .packs-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .pack-card {
+            background: rgba(255, 255, 255, 0.015);
+            backdrop-filter: blur(10px);
+            border-radius: 18px;
+            padding: 16px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .pack-card:hover {
+            border-color: rgba(37, 211, 102, 0.35);
+            background: rgba(37, 211, 102, 0.03);
+            transform: translateY(-1px);
+        }
+
+        .pack-img {
+            width: 55px;
+            height: 55px;
+            flex-shrink: 0;
+        }
+
+        .pack-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 14px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .pack-info {
+            flex: 1;
+        }
+
+        .pack-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #f0f0f0;
+            margin-bottom: 4px;
+            letter-spacing: -0.1px;
+        }
+
+        .pack-price {
+            font-size: 17px;
+            font-weight: 700;
+            color: #4EFF8B;
+        }
+
+        .btn-buy {
+            background: rgba(37, 211, 102, 0.15);
+            color: #4EFF8B;
+            padding: 8px 16px;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 13px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(37, 211, 102, 0.3);
+            flex-shrink: 0;
+        }
+
+        .btn-buy:hover {
+            background: rgba(37, 211, 102, 0.25);
+            border-color: #25D366;
+            color: white;
+            transform: scale(1.03);
+        }
+
+        /* Bouton retour */
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.03);
+            color: #aaa;
+            padding: 10px 18px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 13px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: 0.3s;
+            margin-bottom: 25px;
+        }
+
+        .btn-back:hover {
+            background: rgba(37, 211, 102, 0.1);
+            border-color: #25D366;
+            color: white;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #609060;
+            font-size: 12px;
+        }
+
+        .footer a {
+            color: #4EFF8B;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        @media (max-width: 480px) {
+            .pack-card {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .btn-buy {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .header h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <a href="index.html" class="btn-back">← Retour à la boutique</a>
+
+        <div class="header">
+            <img src="https://i.ibb.co/m546G7S8/images-2.png" alt="Free Fire" class="header-img">
+            <h1>FREE FIRE</h1>
+            <p>Recharge Diamants • Rapide & Sécurisé</p>
+        </div>
+
+        <div style="text-align: center;">
+            <span class="badge">⚡ Livraison en 5 minutes</span>
+        </div>
+
+        <div class="packs-grid">
+            
+            <!-- Pack 1 -->
+            <div class="pack-card">
+                <div class="pack-img">
+                    <img src="https://i.ibb.co/LV81V20/66dad38a511befc0cea111c95pbxb-PTi03-1.webp" alt="100+10 Diamants">
+                </div>
+                <div class="pack-info">
+                    <span class="pack-name">100+10 Diamants</span>
+                    <span class="pack-price">165 HTG</span>
+                </div>
+                <a href="https://wa.me/50944164712?text=Bonjour%20ALIWIX%20!%20Je%20veux%20le%20pack%20*100%2B10%20Diamants*%20Free%20Fire%20%C3%A0%20165%20HTG" target="_blank" class="btn-buy">🛒 Acheter</a>
+            </div>
+
+            <!-- Pack 2 -->
+            <div class="pack-card">
+                <div class="pack-img">
+                    <img src="https://i.ibb.co/LV81V20/66dad38a511befc0cea111c95pbxb-PTi03-1.webp" alt="310+31 Diamants">
+                </div>
+                <div class="pack-info">
+                    <span class="pack-name">310+31 Diamants</span>
+                    <span class="pack-price">500 HTG</span>
+                </div>
+                <a href="https://wa.me/50944164712?text=Bonjour%20ALIWIX%20!%20Je%20veux%20le%20pack%20*310%2B31%20Diamants*%20Free%20Fire%20%C3%A0%20500%20HTG" target="_blank" class="btn-buy">🛒 Acheter</a>
+            </div>
+
+            <!-- Pack 3 -->
+            <div class="pack-card">
+                <div class="pack-img">
+                    <img src="https://i.ibb.co/LV81V20/66dad38a511befc0cea111c95pbxb-PTi03-1.webp" alt="520+52 Diamants">
+                </div>
+                <div class="pack-info">
+                    <span class="pack-name">520+52 Diamants</span>
+                    <span class="pack-price">870 HTG</span>
+                </div>
+                <a href="https://wa.me/50944164712?text=Bonjour%20ALIWIX%20!%20Je%20veux%20le%20pack%20*520%2B52%20Diamants*%20Free%20Fire%20%C3%A0%20870%20HTG" target="_blank" class="btn-buy">🛒 Acheter</a>
+            </div>
+
+            <!-- Pack 4 -->
+            <div class="pack-card">
+                <div class="pack-img">
+                    <img src="https://i.ibb.co/0phVg2b5/66dad3cce4fffe79f93965924i0-X7h-Aw03-1.webp" alt="1060+106 Diamants">
+                </div>
+                <div class="pack-info">
+                    <span class="pack-name">1060+106 Diamants</span>
+                    <span class="pack-price">1850 HTG</span>
+                </div>
+                <a href="https://wa.me/50944164712?text=Bonjour%20ALIWIX%20!%20Je%20veux%20le%20pack%20*1060%2B106%20Diamants*%20Free%20Fire%20%C3%A0%201850%20HTG" target="_blank" class="btn-buy">🛒 Acheter</a>
+            </div>
+
+            <!-- Pack 5 -->
+            <div class="pack-card">
+                <div class="pack-img">
+                    <img src="https://i.ibb.co/nNCDyMCs/66dad40d6d022e25d4932829eg-Cba-MN703.webp" alt="2180+218 Diamants">
+                </div>
+                <div class="pack-info">
+                    <span class="pack-name">2180+218 Diamants</span>
+                    <span class="pack-price">3300 HTG</span>
+                </div>
+                <a href="https://wa.me/50944164712?text=Bonjour%20ALIWIX%20!%20Je%20veux%20le%20pack%20*2180%2B218%20Diamants*%20Free%20Fire%20%C3%A0%203300%20HTG" target="_blank" class="btn-buy">🛒 Acheter</a>
+            </div>
+
+            <!-- Pack 6 -->
+            <div class="pack-card">
+                <div class="pack-img">
+                    <img src="https://i.ibb.co/FbGnbNZ1/66dad44b8ce4cfd72a97ee68t-MW0pi-Bg03.webp" alt="5600+560 Diamants">
+                </div>
+                <div class="pack-info">
+                    <span class="pack-name">5600+560 Diamants</span>
+                    <span class="pack-price">8150 HTG</span>
+                </div>
+                <a href="https://wa.me/50944164712?text=Bonjour%20ALIWIX%20!%20Je%20veux%20le%20pack%20*5600%2B560%20Diamants*%20Free%20Fire%20%C3%A0%208150%20HTG" target="_blank" class="btn-buy">🛒 Acheter</a>
+            </div>
+
+            <!-- Pack 7 -->
+            <div class="pack-card">
+                <div class="pack-img">
+                    <img src="https://i.ibb.co/kgTz2PGR/688c320e0a18bde1db1748ae-YIX3-FPi-W03.webp" alt="Prime 8 Privilège">
+                </div>
+                <div class="pack-info">
+                    <span class="pack-name">Prime 8 Privilège</span>
+                    <span class="pack-price">216 000 HTG</span>
+                </div>
+                <a href="https://wa.me/50944164712?text=Bonjour%20ALIWIX%20!%20Je%20veux%20le%20pack%20*Prime%208%20Privil%C3%A8ge*%20Free%20Fire%20%C3%A0%20216000%20HTG" target="_blank" class="btn-buy">🛒 Acheter</a>
+            </div>
+
+            <!-- Pack 8 -->
+            <div class="pack-card">
+                <div class="pack-img">
+                    <img src="https://i.ibb.co/Mkp7fs5Q/69cf7e6857e5a8514a32d76eh-Np-CNOo-I03.webp" alt="Evo Vault">
+                </div>
+                <div class="pack-info">
+                    <span class="pack-name">Evo Vault - Evo Guns</span>
+                    <span class="pack-price">2000 HTG</span>
+                </div>
+                <a href="https://wa.me/50944164712?text=Bonjour%20ALIWIX%20!%20Je%20veux%20le%20pack%20*Evo%20Vault*%20Free%20Fire%20%C3%A0%202000%20HTG" target="_blank" class="btn-buy">🛒 Acheter</a>
+            </div>
+
+            <!-- Pack 9 -->
+            <div class="pack-card">
+                <div class="pack-img">
+                    <img src="https://i.ibb.co/rfQC9dfP/69ccba1d0fbbf9fe5ea544d3l-NZh2hs-Y03.webp" alt="Bootah Pass">
+                </div>
+                <div class="pack-info">
+                    <span class="pack-name">Bootah Pass</span>
+                    <span class="pack-price">500 HTG</span>
+                </div>
+                <a href="https://wa.me/50944164712?text=Bonjour%20ALIWIX%20!%20Je%20veux%20le%20pack%20*Bootah%20Pass*%20Free%20Fire%20%C3%A0%20500%20HTG" target="_blank" class="btn-buy">🛒 Acheter</a>
+            </div>
+
+            <!-- Pack 10 -->
+            <div class="pack-card">
+                <div class="pack-img">
+                    <img src="https://i.ibb.co/sJ9HhBrH/69ccba4d1f76ef9c54a7b415-G7f-M5-DWj03.webp" alt="Booyah Pass Plus">
+                </div>
+                <div class="pack-info">
+                    <span class="pack-name">Booyah Pass Plus</span>
+                    <span class="pack-price">1500 HTG</span>
+                </div>
+                <a href="https://wa.me/50944164712?text=Bonjour%20ALIWIX%20!%20Je%20veux%20le%20pack%20*Booyah%20Pass%20Plus*%20Free%20Fire%20%C3%A0%201500%20HTG" target="_blank" class="btn-buy">🛒 Acheter</a>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            <p>📍 Haïti • <a href="https://wa.me/50944164712">+509 44 16 4712</a></p>
+            <p>© 2026 ALIWIX</p>
+        </div>
+
+    </div>
+
+</body>
+</html>
